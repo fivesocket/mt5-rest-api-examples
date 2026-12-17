@@ -1,0 +1,8 @@
+.env
+.env.*
+*.local.postman_environment.json
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+history.jsonl

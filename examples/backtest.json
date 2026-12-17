@@ -1,0 +1,22 @@
+{
+  "rule": {
+    "symbol": "EURUSD",
+    "timeframe": "H1",
+    "from": "2026-11-18T00:00:00Z",
+    "to": "2026-12-16T00:00:00Z",
+    "entries": [
+      {
+        "side": "long",
+        "when": {
+          "kind": "crossesAbove",
+          "left": {"kind": "price", "field": "close"},
+          "right": {"kind": "sma", "period": 20}
+        }
+      }
+    ],
+    "stop": {"kind": "percent", "value": 0.5},
+    "target": {"kind": "riskMultiple", "value": 2},
+    "risk": {"kind": "percentOfBalance", "value": 0.5},
+    "initialBalance": 10000
+  }
+}

@@ -1,0 +1,3310 @@
+{
+  "info": {
+    "name": "MT5 REST API examples",
+    "description": "FiveSocket examples for MetaTrader 5. All saved responses are fictional. FiveSocket is not affiliated with MetaQuotes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.fivesocket.com"
+    },
+    {
+      "key": "accountId",
+      "value": "demo"
+    },
+    {
+      "key": "confirmedWriteAccountId",
+      "value": "replace-me"
+    },
+    {
+      "key": "symbol",
+      "value": "EURUSD"
+    },
+    {
+      "key": "symbols",
+      "value": "EURUSD"
+    },
+    {
+      "key": "timeframe",
+      "value": "H1"
+    },
+    {
+      "key": "serverName",
+      "value": "MetaQuotes-Demo"
+    },
+    {
+      "key": "orderId",
+      "value": "10011"
+    },
+    {
+      "key": "positionId",
+      "value": "10001"
+    },
+    {
+      "key": "exitDealId",
+      "value": "10012"
+    },
+    {
+      "key": "commandId",
+      "value": "314afb31-b5ce-4778-9d81-93d445c85d98"
+    },
+    {
+      "key": "requestId",
+      "value": "example-server-check-id"
+    },
+    {
+      "key": "tradingAccountId",
+      "value": "replace-me"
+    },
+    {
+      "key": "confirmTradingWrite",
+      "value": ""
+    },
+    {
+      "key": "confirmAccountWrite",
+      "value": ""
+    },
+    {
+      "key": "linkedAccountId",
+      "value": "replace-me"
+    }
+  ],
+  "item": [
+    {
+      "name": "Start here: read the demo account",
+      "item": [
+        {
+          "name": "Get balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/balance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "balance"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/balance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "balance"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"balance\": \"10021.85\",\n  \"equity\": \"10045.35\",\n  \"currency\": \"USD\",\n  \"credit\": \"0.00\",\n  \"margin\": \"108.42\",\n  \"marginFree\": \"9936.93\",\n  \"profit\": \"23.50\",\n  \"leverage\": \"100\",\n  \"name\": \"Demo\",\n  \"company\": \"FiveSocket\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get positions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/positions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "positions"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/positions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "positions"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"serverClockOffsetSource\": \"derived\",\n  \"positions\": [\n    {\n      \"id\": \"10003\",\n      \"symbol\": \"EURUSD\",\n      \"side\": \"buy\",\n      \"volume\": \"0.10\",\n      \"openPrice\": \"1.08420\",\n      \"currentPrice\": \"1.08655\",\n      \"profit\": \"23.50\",\n      \"openedAt\": \"2026-12-15T13:00:00Z\",\n      \"swap\": \"0.00\",\n      \"magic\": \"0\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get account snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/snapshot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "snapshot"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/snapshot",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "snapshot"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"serverClockOffsetSource\": \"derived\",\n  \"balance\": {\n    \"accountId\": \"demo\",\n    \"login\": \"****0000\",\n    \"server\": \"FiveSocket-Demo\",\n    \"observedAt\": \"2026-12-16T00:00:00Z\",\n    \"latencyMs\": 12,\n    \"balance\": \"10021.85\",\n    \"equity\": \"10045.35\",\n    \"currency\": \"USD\",\n    \"credit\": \"0.00\",\n    \"margin\": \"108.42\",\n    \"marginFree\": \"9936.93\",\n    \"profit\": \"23.50\",\n    \"leverage\": \"100\",\n    \"name\": \"Demo\",\n    \"company\": \"FiveSocket\"\n  },\n  \"positions\": [\n    {\n      \"id\": \"10003\",\n      \"symbol\": \"EURUSD\",\n      \"side\": \"buy\",\n      \"volume\": \"0.10\",\n      \"openPrice\": \"1.08420\",\n      \"currentPrice\": \"1.08655\",\n      \"profit\": \"23.50\",\n      \"openedAt\": \"2026-12-15T13:00:00Z\",\n      \"swap\": \"0.00\",\n      \"magic\": \"0\"\n    }\n  ],\n  \"recentTrades\": {\n    \"nextCursor\": null,\n    \"historySynced\": true,\n    \"settledThrough\": \"2026-12-16T00:00:00Z\",\n    \"serverClockOffsetSeconds\": 7200,\n    \"serverClockOffsetSource\": \"derived\",\n    \"data\": [\n      {\n        \"id\": \"10012\",\n        \"orderId\": \"10011\",\n        \"positionId\": \"10001\",\n        \"symbol\": \"EURUSD\",\n        \"side\": \"buy\",\n        \"volume\": \"0.10\",\n        \"closePrice\": \"1.08642\",\n        \"profit\": \"22.20\",\n        \"commission\": \"-0.35\",\n        \"swap\": \"0.00\",\n        \"fee\": \"0.00\",\n        \"magic\": \"0\",\n        \"entry\": \"out\",\n        \"rawEntry\": 1,\n        \"reason\": \"client\",\n        \"rawReason\": 0,\n        \"closedAt\": \"2026-12-15T12:00:00Z\"\n      }\n    ]\n  },\n  \"historySynced\": true,\n  \"settledThrough\": \"2026-12-16T00:00:00Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "List accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires accounts:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires accounts:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"demo\",\n      \"login\": \"****0000\",\n      \"server\": \"FiveSocket-Demo\",\n      \"status\": \"active\",\n      \"readOnly\": true,\n      \"createdAt\": \"2026-11-18T00:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Link account",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.variables.get(\"confirmAccountWrite\") !== \"LINK\" || !pm.variables.get(\"mt5Login\") || !pm.variables.get(\"mt5Password\")) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));",
+                  "pm.request.body.update(JSON.stringify({",
+                  "    login: pm.variables.get(\"mt5Login\"),",
+                  "    password: pm.variables.get(\"mt5Password\"),",
+                  "    server: pm.variables.get(\"serverName\"),",
+                  "}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires accounts:write. Warning: This changes which accounts are linked. Set mt5Login and mt5Password locally, set confirmAccountWrite to LINK, and send this request by itself. Clear these variables after sending.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{mt5Login}}\",\n  \"password\": \"{{mt5Password}}\",\n  \"server\": \"{{serverName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires accounts:write. Warning: This changes which accounts are linked. Set mt5Login and mt5Password locally, set confirmAccountWrite to LINK, and send this request by itself. Clear these variables after sending.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"{{mt5Login}}\",\n  \"password\": \"{{mt5Password}}\",\n  \"server\": \"{{serverName}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"example-linked-account\",\n  \"login\": \"****0000\",\n  \"server\": \"ExampleBroker-Demo\",\n  \"status\": \"active\",\n  \"readOnly\": true,\n  \"createdAt\": \"2026-11-18T00:00:00Z\",\n  \"verified\": {\n    \"balance\": \"10000.00\",\n    \"equity\": \"10000.00\",\n    \"currency\": \"USD\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Disable account",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"linkedAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmAccountWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires accounts:write. Warning: This changes which accounts are linked. Replace linkedAccountId with the linked account ID and set confirmAccountWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires accounts:write. Warning: This changes which accounts are linked. Replace linkedAccountId with the linked account ID and set confirmAccountWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Check server name",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires servers:verify.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/server-verifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "server-verifications"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"server\": \"{{serverName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires servers:verify.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/server-verifications",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "server-verifications"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"server\": \"{{serverName}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"server\": \"MetaQuotes-Demo\",\n  \"status\": \"resolved\",\n  \"terminalBuild\": null,\n  \"region\": \"example\",\n  \"workerImageDigest\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read server check result",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires servers:verify. Set requestId to the ID returned by the server check.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/server-verifications/{{requestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "server-verifications",
+                "{{requestId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires servers:verify. Set requestId to the ID returned by the server check.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/server-verifications/{{requestId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "server-verifications",
+                    "{{requestId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"server\": \"MetaQuotes-Demo\",\n  \"status\": \"resolved\",\n  \"terminalBuild\": null,\n  \"region\": \"example\",\n  \"workerImageDigest\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Market data",
+      "item": [
+        {
+          "name": "Get candles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/candles?symbol={{symbol}}&timeframe={{timeframe}}&count=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "candles"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "{{symbol}}"
+                },
+                {
+                  "key": "timeframe",
+                  "value": "{{timeframe}}"
+                },
+                {
+                  "key": "count",
+                  "value": "1"
+                },
+                {
+                  "key": "from",
+                  "value": "{{from}}",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "{{to}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/candles?symbol={{symbol}}&timeframe={{timeframe}}&count=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "candles"
+                  ],
+                  "query": [
+                    {
+                      "key": "symbol",
+                      "value": "{{symbol}}"
+                    },
+                    {
+                      "key": "timeframe",
+                      "value": "{{timeframe}}"
+                    },
+                    {
+                      "key": "count",
+                      "value": "1"
+                    },
+                    {
+                      "key": "from",
+                      "value": "{{from}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "{{to}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"symbol\": \"EURUSD\",\n  \"timeframe\": \"H1\",\n  \"nextTo\": null,\n  \"data\": [\n    {\n      \"openTime\": \"2026-12-15T23:00:00Z\",\n      \"serverClockOffsetSeconds\": 7200,\n      \"open\": \"1.08620\",\n      \"high\": \"1.08686\",\n      \"low\": \"1.08606\",\n      \"close\": \"1.08655\",\n      \"tickVolume\": \"2987\",\n      \"spread\": 12,\n      \"realVolume\": \"0\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get symbols",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/symbols?symbols={{symbols}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "symbols"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "{{symbols}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/symbols?symbols={{symbols}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "symbols"
+                  ],
+                  "query": [
+                    {
+                      "key": "symbols",
+                      "value": "{{symbols}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"data\": [\n    {\n      \"symbol\": \"EURUSD\",\n      \"description\": \"Euro vs US Dollar\",\n      \"digits\": 5,\n      \"point\": \"0.00001\",\n      \"contractSize\": \"100000\",\n      \"tickSize\": \"0.00001\",\n      \"tickValue\": \"1.00\",\n      \"currencyBase\": \"EUR\",\n      \"currencyProfit\": \"USD\",\n      \"currencyMargin\": \"EUR\"\n    }\n  ],\n  \"missing\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get economic news windows",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/market/news-windows",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "market",
+                "news-windows"
+              ],
+              "query": [
+                {
+                  "key": "currency",
+                  "value": "USD",
+                  "disabled": true
+                },
+                {
+                  "key": "window",
+                  "value": "24h",
+                  "disabled": true
+                },
+                {
+                  "key": "lookback",
+                  "value": "0h",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/market/news-windows",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "market",
+                    "news-windows"
+                  ],
+                  "query": [
+                    {
+                      "key": "currency",
+                      "value": "USD",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window",
+                      "value": "24h",
+                      "disabled": true
+                    },
+                    {
+                      "key": "lookback",
+                      "value": "0h",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"source\": \"economic_calendar\",\n  \"asOf\": \"2026-12-16T00:00:00Z\",\n  \"status\": \"unconfigured\",\n  \"windows\": []\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "item": [
+        {
+          "name": "List closed trades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/trades?limit=25",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "trades"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{from}}",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "{{to}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "requireSynced",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/trades?limit=25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "trades"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "{{from}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "{{to}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25"
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "requireSynced",
+                      "value": "false",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"serverClockOffsetSource\": \"derived\",\n  \"historySynced\": true,\n  \"settledThrough\": \"2026-12-16T00:00:00Z\",\n  \"nextCursor\": null,\n  \"data\": [\n    {\n      \"id\": \"10012\",\n      \"orderId\": \"10011\",\n      \"positionId\": \"10001\",\n      \"symbol\": \"EURUSD\",\n      \"side\": \"buy\",\n      \"volume\": \"0.10\",\n      \"closePrice\": \"1.08642\",\n      \"profit\": \"22.20\",\n      \"commission\": \"-0.35\",\n      \"swap\": \"0.00\",\n      \"fee\": \"0.00\",\n      \"magic\": \"0\",\n      \"entry\": \"out\",\n      \"rawEntry\": 1,\n      \"reason\": \"client\",\n      \"rawReason\": 0,\n      \"closedAt\": \"2026-12-15T12:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "List deals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/deals?limit=25",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "deals"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{from}}",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "{{to}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "requireSynced",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/deals?limit=25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "deals"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "{{from}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "{{to}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25"
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "requireSynced",
+                      "value": "false",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"serverClockOffsetSource\": \"derived\",\n  \"historySynced\": true,\n  \"settledThrough\": \"2026-12-16T00:00:00Z\",\n  \"nextCursor\": null,\n  \"data\": [\n    {\n      \"id\": \"10012\",\n      \"orderId\": \"10011\",\n      \"positionId\": \"10001\",\n      \"symbol\": \"EURUSD\",\n      \"volume\": \"0.10\",\n      \"profit\": \"22.20\",\n      \"commission\": \"-0.35\",\n      \"swap\": \"0.00\",\n      \"fee\": \"0.00\",\n      \"magic\": \"0\",\n      \"entry\": \"out\",\n      \"rawEntry\": 1,\n      \"reason\": \"client\",\n      \"rawReason\": 0,\n      \"type\": \"sell\",\n      \"rawType\": 1,\n      \"price\": \"1.08642\",\n      \"time\": \"2026-12-15T12:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "List historical orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/orders?limit=25",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{from}}",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "{{to}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "requireSynced",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/orders?limit=25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "orders"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "{{from}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "{{to}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25"
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "requireSynced",
+                      "value": "false",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"serverClockOffsetSource\": \"derived\",\n  \"historySynced\": true,\n  \"settledThrough\": \"2026-12-16T00:00:00Z\",\n  \"nextCursor\": null,\n  \"data\": [\n    {\n      \"id\": \"10011\",\n      \"positionId\": \"10001\",\n      \"symbol\": \"EURUSD\",\n      \"type\": \"sell\",\n      \"rawType\": 1,\n      \"state\": \"filled\",\n      \"rawState\": 4,\n      \"volumeInitial\": \"0.10\",\n      \"volumeCurrent\": \"0.00\",\n      \"priceOpen\": \"1.08642\",\n      \"setupAt\": \"2026-12-15T12:00:00Z\",\n      \"doneAt\": \"2026-12-15T12:00:00Z\",\n      \"magic\": \"0\",\n      \"reason\": \"client\",\n      \"rawReason\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Export history page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read. Enable cursor and use nextCursor from the last page to continue. Keep the same dataset.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/history/export?dataset=deals&limit=25",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "history",
+                "export"
+              ],
+              "query": [
+                {
+                  "key": "dataset",
+                  "value": "deals"
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "exportToken",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read. Enable cursor and use nextCursor from the last page to continue. Keep the same dataset.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/history/export?dataset=deals&limit=25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "history",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "dataset",
+                      "value": "deals"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25"
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "exportToken",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"serverClockOffsetSource\": \"derived\",\n  \"historySynced\": true,\n  \"settledThrough\": \"2026-12-16T00:00:00Z\",\n  \"nextCursor\": null,\n  \"data\": [\n    {\n      \"id\": \"10012\",\n      \"orderId\": \"10011\",\n      \"positionId\": \"10001\",\n      \"symbol\": \"EURUSD\",\n      \"volume\": \"0.10\",\n      \"profit\": \"22.20\",\n      \"commission\": \"-0.35\",\n      \"swap\": \"0.00\",\n      \"fee\": \"0.00\",\n      \"magic\": \"0\",\n      \"entry\": \"out\",\n      \"rawEntry\": 1,\n      \"reason\": \"client\",\n      \"rawReason\": 0,\n      \"type\": \"sell\",\n      \"rawType\": 1,\n      \"price\": \"1.08642\",\n      \"time\": \"2026-12-15T12:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get prop rule status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/prop-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "prop-status"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/prop-status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "prop-status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"program\": {\n    \"initialBalance\": \"10000.00\",\n    \"preset\": {\n      \"firm\": \"ftmo\",\n      \"firmName\": \"FTMO\",\n      \"program\": \"ftmo_2_step\",\n      \"programName\": \"2-Step\",\n      \"lastVerified\": \"2026-11-18\",\n      \"sources\": [\n        \"https://ftmo.com/en/trading-objectives/\"\n      ],\n      \"resetClock\": {\n        \"timeZone\": \"Europe/Prague\",\n        \"hour\": 0,\n        \"minute\": 0,\n        \"basis\": \"firm_time\"\n      },\n      \"dailyLoss\": {\n        \"percent\": 5,\n        \"percentOf\": \"initial_balance\",\n        \"anchor\": \"start_of_day_balance\",\n        \"sameDayProfit\": \"adds_room\"\n      },\n      \"maxLoss\": {\n        \"type\": \"static\",\n        \"percent\": 10,\n        \"measure\": \"equity\"\n      },\n      \"phases\": [\n        {\n          \"id\": \"challenge\",\n          \"name\": \"Challenge\",\n          \"profitTargetPercent\": 10\n        }\n      ],\n      \"unverified\": [\n        \"Minimum trading days\"\n      ]\n    }\n  },\n  \"source\": {\n    \"balance\": \"10021.85\",\n    \"equity\": \"10045.35\",\n    \"currency\": \"USD\",\n    \"dealCount\": 3,\n    \"historyFrom\": \"2026-11-18T00:00:00Z\",\n    \"historySynced\": true,\n    \"serverClockOffsetSeconds\": 7200\n  },\n  \"calculated\": {\n    \"evaluatedAt\": \"2026-12-16T00:00:00Z\",\n    \"state\": \"ok\",\n    \"roomLeftToday\": 523.5,\n    \"bindingRule\": \"daily_loss\",\n    \"dailyLoss\": {\n      \"state\": \"ok\",\n      \"limit\": 500,\n      \"anchor\": 10021.85,\n      \"anchorBasis\": \"balance\",\n      \"anchorSource\": \"deal_history\",\n      \"floor\": 9521.85,\n      \"roomLeft\": 523.5,\n      \"usedPercent\": 0,\n      \"closedProfitToday\": 0,\n      \"floatingProfit\": 23.5,\n      \"lastResetAt\": \"2026-12-15T23:00:00Z\",\n      \"nextResetAt\": \"2026-12-16T23:00:00Z\",\n      \"resetClockSource\": \"preset_timezone\"\n    },\n    \"maxLoss\": {\n      \"state\": \"ok\",\n      \"type\": \"static\",\n      \"limit\": 1000,\n      \"highWaterMark\": 10000,\n      \"highWaterMarkSource\": \"initial_balance\",\n      \"floor\": 9000,\n      \"lockedAtInitialBalance\": false,\n      \"roomLeft\": 1045.35,\n      \"usedPercent\": 0\n    },\n    \"profitTargets\": [\n      {\n        \"phase\": \"challenge\",\n        \"phaseName\": \"Challenge\",\n        \"targetPercent\": 10,\n        \"targetBalance\": 11000,\n        \"progress\": 21.85,\n        \"progressPercent\": 2.185,\n        \"remaining\": 978.15,\n        \"reached\": false\n      }\n    ],\n    \"notes\": []\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Run a backtest",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const end = new Date();",
+                  "end.setUTCHours(0, 0, 0, 0);",
+                  "pm.variables.set(\"to\", end.toISOString());",
+                  "pm.variables.set(\"from\", new Date(end.getTime() - 28 * 86400000).toISOString());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/backtests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "backtests"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rule\": {\n    \"symbol\": \"EURUSD\",\n    \"timeframe\": \"H1\",\n    \"from\": \"{{from}}\",\n    \"to\": \"{{to}}\",\n    \"entries\": [\n      {\n        \"side\": \"long\",\n        \"when\": {\n          \"kind\": \"crossesAbove\",\n          \"left\": {\n            \"kind\": \"price\",\n            \"field\": \"close\"\n          },\n          \"right\": {\n            \"kind\": \"sma\",\n            \"period\": 20\n          }\n        }\n      }\n    ],\n    \"stop\": {\n      \"kind\": \"percent\",\n      \"value\": 0.5\n    },\n    \"target\": {\n      \"kind\": \"riskMultiple\",\n      \"value\": 2\n    },\n    \"risk\": {\n      \"kind\": \"percentOfBalance\",\n      \"value\": 0.5\n    },\n    \"initialBalance\": 10000\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/backtests",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "backtests"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rule\": {\n    \"symbol\": \"EURUSD\",\n    \"timeframe\": \"H1\",\n    \"from\": \"{{from}}\",\n    \"to\": \"{{to}}\",\n    \"entries\": [\n      {\n        \"side\": \"long\",\n        \"when\": {\n          \"kind\": \"crossesAbove\",\n          \"left\": {\n            \"kind\": \"price\",\n            \"field\": \"close\"\n          },\n          \"right\": {\n            \"kind\": \"sma\",\n            \"period\": 20\n          }\n        }\n      }\n    ],\n    \"stop\": {\n      \"kind\": \"percent\",\n      \"value\": 0.5\n    },\n    \"target\": {\n      \"kind\": \"riskMultiple\",\n      \"value\": 2\n    },\n    \"risk\": {\n      \"kind\": \"percentOfBalance\",\n      \"value\": 0.5\n    },\n    \"initialBalance\": 10000\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"source\": {\n    \"currency\": \"USD\",\n    \"leverage\": 100,\n    \"instrumentObservedAt\": \"2026-12-16T00:00:00Z\",\n    \"serverClockOffsetSeconds\": 7200,\n    \"instrument\": {\n      \"symbol\": \"EURUSD\",\n      \"point\": 0.00001,\n      \"contractSize\": 100000,\n      \"tickSize\": 0.00001,\n      \"tickValue\": 1,\n      \"volumeMin\": 0.01,\n      \"volumeMax\": 100,\n      \"volumeStep\": 0.01,\n      \"swapLong\": -3.2,\n      \"swapShort\": 1.1,\n      \"swapMode\": 1,\n      \"tripleRolloverDay\": 3\n    }\n  },\n  \"calculated\": {\n    \"metadata\": {\n      \"symbol\": \"EURUSD\",\n      \"timeframe\": \"H1\",\n      \"from\": \"2026-11-18T00:00:00Z\",\n      \"to\": \"2026-12-16T00:00:00Z\",\n      \"bars\": 480,\n      \"firstBarTime\": \"2026-11-18T00:00:00Z\",\n      \"lastBarTime\": \"2026-12-15T23:00:00Z\",\n      \"currency\": \"USD\",\n      \"historicalSpread\": \"approximated\",\n      \"fillModel\": \"next_bar_open\",\n      \"intrabarOrder\": \"stop_before_target\",\n      \"commissionIncluded\": false\n    },\n    \"metrics\": {\n      \"trades\": 2,\n      \"wins\": 1,\n      \"losses\": 1,\n      \"winRate\": 0.5,\n      \"profitFactor\": 1.8,\n      \"grossProfit\": 90,\n      \"grossLoss\": 50,\n      \"netProfit\": 40,\n      \"returnPercent\": 0.4,\n      \"finalBalance\": 10040,\n      \"maxDrawdown\": 50,\n      \"maxDrawdownPercent\": 0.5,\n      \"averageNetR\": 0.4\n    },\n    \"costs\": {\n      \"spread\": 3.2,\n      \"swap\": 0,\n      \"commission\": 0,\n      \"total\": 3.2\n    },\n    \"skippedSignals\": {\n      \"position_open\": 3,\n      \"no_balance\": 0,\n      \"drawdown_halt\": 0,\n      \"lot_size\": 0\n    },\n    \"equityCurve\": [\n      {\n        \"time\": \"2026-11-18T00:00:00Z\",\n        \"balance\": 10000\n      },\n      {\n        \"time\": \"2026-12-15T12:00:00Z\",\n        \"balance\": 10040\n      }\n    ],\n    \"assumptions\": [\n      \"Spread is approximated from bar data.\"\n    ]\n  },\n  \"propOverlay\": {\n    \"firm\": \"ftmo\",\n    \"firmName\": \"FTMO\",\n    \"program\": \"ftmo_2_step\",\n    \"programName\": \"2-Step\",\n    \"lastVerified\": \"2026-11-18\",\n    \"sources\": [\n      \"https://ftmo.com/en/trading-objectives/\"\n    ],\n    \"initialBalance\": 10000,\n    \"verdict\": \"neither\",\n    \"breach\": null,\n    \"profitTarget\": null,\n    \"smallestDailyLossMargin\": 450,\n    \"smallestMaxLossMargin\": 950,\n    \"daysEvaluated\": 20,\n    \"notes\": [],\n    \"limits\": [\n      \"The rule check uses bar data.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get paired trades",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const end = new Date();",
+                  "end.setUTCHours(0, 0, 0, 0);",
+                  "pm.variables.set(\"to\", end.toISOString());",
+                  "pm.variables.set(\"from\", new Date(end.getTime() - 28 * 86400000).toISOString());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/paired-trades?to={{to}}&limit=25",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "paired-trades"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{from}}",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "{{to}}"
+                },
+                {
+                  "key": "requireSynced",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/paired-trades?to={{to}}&limit=25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "paired-trades"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "{{from}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "{{to}}"
+                    },
+                    {
+                      "key": "requireSynced",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"source\": {\n    \"from\": \"2026-11-18T00:00:00Z\",\n    \"to\": \"2026-12-16T00:00:00Z\",\n    \"currency\": \"USD\",\n    \"dealsSynced\": true,\n    \"ordersSynced\": true,\n    \"dealsObservedAt\": \"2026-12-16T00:00:00Z\",\n    \"ordersObservedAt\": \"2026-12-16T00:00:00Z\",\n    \"tickValuesObservedAt\": \"2026-12-16T00:00:00Z\"\n  },\n  \"reconciliation\": {\n    \"closedCount\": 1,\n    \"closedNet\": 21.85,\n    \"openCount\": 0,\n    \"openNet\": 0,\n    \"unmatchedCount\": 0,\n    \"unmatchedNet\": 0,\n    \"nonTradeNet\": 10000,\n    \"statementNet\": 10021.85,\n    \"carriedNet\": 0\n  },\n  \"calculated\": {\n    \"trades\": [\n      {\n        \"positionId\": \"10001\",\n        \"entryDealId\": \"10002\",\n        \"exitDealId\": \"10012\",\n        \"symbol\": \"EURUSD\",\n        \"side\": \"buy\",\n        \"openedAt\": \"2026-12-15T10:00:00Z\",\n        \"closedAt\": \"2026-12-15T12:00:00Z\",\n        \"volume\": 0.1,\n        \"scaledIn\": false,\n        \"openPrice\": 1.0842,\n        \"closePrice\": 1.08642,\n        \"initialStopLoss\": 1.0822,\n        \"initialTakeProfit\": 1.0882,\n        \"profit\": 22.2,\n        \"commission\": -0.35,\n        \"swap\": 0,\n        \"fee\": 0,\n        \"netPnl\": 21.85,\n        \"intendedRiskAmount\": 20,\n        \"realizedRMultiple\": 1.0925,\n        \"plannedRMultiple\": 2\n      }\n    ],\n    \"nextOffset\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get performance summary",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const end = new Date();",
+                  "end.setUTCHours(0, 0, 0, 0);",
+                  "pm.variables.set(\"to\", end.toISOString());",
+                  "pm.variables.set(\"from\", new Date(end.getTime() - 28 * 86400000).toISOString());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/performance-summary?to={{to}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "performance-summary"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{from}}",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "{{to}}"
+                },
+                {
+                  "key": "requireSynced",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/performance-summary?to={{to}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "performance-summary"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "{{from}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "{{to}}"
+                    },
+                    {
+                      "key": "requireSynced",
+                      "value": "false",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"source\": {\n    \"from\": \"2026-11-18T00:00:00Z\",\n    \"to\": \"2026-12-16T00:00:00Z\",\n    \"currency\": \"USD\",\n    \"dealsSynced\": true,\n    \"ordersSynced\": true,\n    \"dealsObservedAt\": \"2026-12-16T00:00:00Z\",\n    \"ordersObservedAt\": \"2026-12-16T00:00:00Z\",\n    \"tickValuesObservedAt\": \"2026-12-16T00:00:00Z\"\n  },\n  \"reconciliation\": {\n    \"closedCount\": 1,\n    \"closedNet\": 21.85,\n    \"openCount\": 0,\n    \"openNet\": 0,\n    \"unmatchedCount\": 0,\n    \"unmatchedNet\": 0,\n    \"nonTradeNet\": 10000,\n    \"statementNet\": 10021.85,\n    \"carriedNet\": 0\n  },\n  \"calculated\": {\n    \"count\": 1,\n    \"netPnl\": 21.85,\n    \"winRate\": 1,\n    \"profitFactor\": null,\n    \"expectancy\": 21.85,\n    \"sessions\": [],\n    \"maxDrawdown\": 0,\n    \"drawdowns\": [],\n    \"drawdownCount\": 0,\n    \"revengeCount\": 0,\n    \"revengeFlags\": []\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Audit a closed trade",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const end = new Date();",
+                  "end.setUTCHours(0, 0, 0, 0);",
+                  "pm.variables.set(\"to\", end.toISOString());",
+                  "pm.variables.set(\"from\", new Date(end.getTime() - 28 * 86400000).toISOString());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires data:read. Set exitDealId from Get paired trades.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution-audit?to={{to}}&exitDealId={{exitDealId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "execution-audit"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{from}}",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "{{to}}"
+                },
+                {
+                  "key": "requireSynced",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "exitDealId",
+                  "value": "{{exitDealId}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires data:read. Set exitDealId from Get paired trades.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution-audit?to={{to}}&exitDealId={{exitDealId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "execution-audit"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "{{from}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "{{to}}"
+                    },
+                    {
+                      "key": "requireSynced",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    {
+                      "key": "exitDealId",
+                      "value": "{{exitDealId}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"source\": {\n    \"from\": \"2026-11-18T00:00:00Z\",\n    \"to\": \"2026-12-16T00:00:00Z\",\n    \"currency\": \"USD\",\n    \"dealsSynced\": true,\n    \"ordersSynced\": true,\n    \"dealsObservedAt\": \"2026-12-16T00:00:00Z\",\n    \"ordersObservedAt\": \"2026-12-16T00:00:00Z\",\n    \"tickValuesObservedAt\": \"2026-12-16T00:00:00Z\"\n  },\n  \"reconciliation\": {\n    \"closedCount\": 1,\n    \"closedNet\": 21.85,\n    \"openCount\": 0,\n    \"openNet\": 0,\n    \"unmatchedCount\": 0,\n    \"unmatchedNet\": 0,\n    \"nonTradeNet\": 10000,\n    \"statementNet\": 10021.85,\n    \"carriedNet\": 0\n  },\n  \"calculated\": {\n    \"trade\": {\n      \"positionId\": \"10001\",\n      \"entryDealId\": \"10002\",\n      \"exitDealId\": \"10012\",\n      \"symbol\": \"EURUSD\",\n      \"side\": \"buy\",\n      \"openedAt\": \"2026-12-15T10:00:00Z\",\n      \"closedAt\": \"2026-12-15T12:00:00Z\",\n      \"volume\": 0.1,\n      \"scaledIn\": false,\n      \"openPrice\": 1.0842,\n      \"closePrice\": 1.08642,\n      \"initialStopLoss\": 1.0822,\n      \"initialTakeProfit\": 1.0882,\n      \"profit\": 22.2,\n      \"commission\": -0.35,\n      \"swap\": 0,\n      \"fee\": 0,\n      \"netPnl\": 21.85,\n      \"intendedRiskAmount\": 20,\n      \"realizedRMultiple\": 1.0925,\n      \"plannedRMultiple\": 2\n    },\n    \"timeframe\": \"M1\",\n    \"bars\": 121,\n    \"expectedMinutes\": 121,\n    \"coverage\": \"complete\",\n    \"mae\": 0.0004,\n    \"mfe\": 0.0026,\n    \"exitEfficiency\": 0.8733\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trading",
+      "item": [
+        {
+          "name": "Get execution configuration",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "execution"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "execution"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"status\": \"disabled\",\n  \"symbols\": [],\n  \"updatedAt\": \"2026-12-16T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Enable execution",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"tradingAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmTradingWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}",
+                "execution"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symbols\": [\n    {\n      \"symbol\": \"{{symbol}}\",\n      \"maxVolume\": \"0.01\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"symbols\": [\n    {\n      \"symbol\": \"{{symbol}}\",\n      \"maxVolume\": \"0.01\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"example-linked-account\",\n  \"status\": \"enabled\",\n  \"symbols\": [\n    {\n      \"symbol\": \"EURUSD\",\n      \"maxVolume\": \"0.01\"\n    }\n  ],\n  \"updatedAt\": \"2026-12-16T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Disable execution",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"tradingAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmTradingWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}",
+                "execution"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Get execution capabilities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/capabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "execution",
+                "capabilities"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/capabilities",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "execution",
+                    "capabilities"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"tradeAllowed\": false,\n  \"tradeExpert\": false,\n  \"tradeMode\": 0,\n  \"marginMode\": 2,\n  \"fifoClose\": false,\n  \"limitOrders\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "List working orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "execution",
+                "orders"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "execution",
+                    "orders"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"data\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Submit order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"tradingAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmTradingWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}",
+                "execution",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientOrderId\": \"{{generatedClientOrderId}}\",\n  \"symbol\": \"{{symbol}}\",\n  \"side\": \"buy\",\n  \"type\": \"market\",\n  \"volume\": \"0.01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "orders"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clientOrderId\": \"{{generatedClientOrderId}}\",\n  \"symbol\": \"{{symbol}}\",\n  \"side\": \"buy\",\n  \"type\": \"market\",\n  \"volume\": \"0.01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.submit\",\n  \"status\": \"filled\",\n  \"outcome\": \"accepted\",\n  \"retcode\": 10009,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Done\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            },
+            {
+              "name": "Outcome pending",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "orders"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clientOrderId\": \"{{generatedClientOrderId}}\",\n  \"symbol\": \"{{symbol}}\",\n  \"side\": \"buy\",\n  \"type\": \"market\",\n  \"volume\": \"0.01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "2"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.submit\",\n  \"status\": \"unknown\",\n  \"outcome\": \"commit_unknown\",\n  \"retcode\": null,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Outcome pending\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get order status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "execution",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "execution",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"order\": {\n    \"id\": \"10011\",\n    \"positionId\": \"10001\",\n    \"symbol\": \"EURUSD\",\n    \"type\": \"sell\",\n    \"rawType\": 1,\n    \"state\": \"filled\",\n    \"rawState\": 4,\n    \"volumeInitial\": \"0.10\",\n    \"volumeCurrent\": \"0.00\",\n    \"priceOpen\": \"1.08642\",\n    \"setupAt\": \"2026-12-15T12:00:00Z\",\n    \"doneAt\": \"2026-12-15T12:00:00Z\",\n    \"magic\": \"0\",\n    \"reason\": \"client\",\n    \"rawReason\": 0\n  },\n  \"deals\": [\n    {\n      \"id\": \"10012\",\n      \"orderId\": \"10011\",\n      \"positionId\": \"10001\",\n      \"symbol\": \"EURUSD\",\n      \"volume\": \"0.10\",\n      \"profit\": \"22.20\",\n      \"commission\": \"-0.35\",\n      \"swap\": \"0.00\",\n      \"fee\": \"0.00\",\n      \"magic\": \"0\",\n      \"entry\": \"out\",\n      \"rawEntry\": 1,\n      \"reason\": \"client\",\n      \"rawReason\": 0,\n      \"type\": \"sell\",\n      \"rawType\": 1,\n      \"price\": \"1.08642\",\n      \"time\": \"2026-12-15T12:00:00Z\"\n    }\n  ],\n  \"source\": \"history\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modify order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"tradingAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmTradingWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}",
+                "execution",
+                "orders",
+                "{{orderId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stopLoss\": \"1.08000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stopLoss\": \"1.08000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.modify\",\n  \"status\": \"modified\",\n  \"outcome\": \"accepted\",\n  \"retcode\": 10009,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Done\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            },
+            {
+              "name": "Outcome pending",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stopLoss\": \"1.08000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "2"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.modify\",\n  \"status\": \"unknown\",\n  \"outcome\": \"commit_unknown\",\n  \"retcode\": null,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Outcome pending\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"tradingAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmTradingWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}",
+                "execution",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.cancel\",\n  \"status\": \"canceled\",\n  \"outcome\": \"accepted\",\n  \"retcode\": 10009,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Done\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            },
+            {
+              "name": "Outcome pending",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "2"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.cancel\",\n  \"status\": \"unknown\",\n  \"outcome\": \"commit_unknown\",\n  \"retcode\": null,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Outcome pending\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get execution symbols",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/symbols",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "execution",
+                "symbols"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "{{symbols}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/symbols",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "execution",
+                    "symbols"
+                  ],
+                  "query": [
+                    {
+                      "key": "symbols",
+                      "value": "{{symbols}}",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"serverClockOffsetSeconds\": 7200,\n  \"missing\": [],\n  \"data\": [\n    {\n      \"symbol\": \"EURUSD\",\n      \"description\": \"Euro vs US Dollar\",\n      \"digits\": 5,\n      \"point\": \"0.00001\",\n      \"contractSize\": \"100000\",\n      \"tickSize\": \"0.00001\",\n      \"tickValue\": \"1.00\",\n      \"currencyBase\": \"EUR\",\n      \"currencyProfit\": \"USD\",\n      \"currencyMargin\": \"EUR\",\n      \"volumeMin\": \"0.01\",\n      \"volumeMax\": \"100.00\",\n      \"volumeStep\": \"0.01\",\n      \"bid\": \"1.08655\",\n      \"ask\": \"1.08667\",\n      \"swapLong\": \"-3.2\",\n      \"swapShort\": \"1.1\",\n      \"swapMode\": 1,\n      \"tripleRolloverDay\": 3,\n      \"marginInitial\": \"0\",\n      \"marginMaintenance\": \"0\",\n      \"marginHedged\": \"0\",\n      \"tradeCalcMode\": 0,\n      \"tickValueLoss\": \"1.00\",\n      \"spreadPoints\": 12,\n      \"fillingMode\": 3,\n      \"orderMode\": 127,\n      \"tradeMode\": 4,\n      \"tickObservedAt\": \"2026-12-16T00:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modify position protection",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"tradingAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmTradingWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}",
+                "execution",
+                "positions",
+                "{{positionId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stopLoss\": \"1.08000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "positions",
+                    "{{positionId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stopLoss\": \"1.08000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"position.modify\",\n  \"status\": \"modified\",\n  \"outcome\": \"accepted\",\n  \"retcode\": 10009,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Done\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            },
+            {
+              "name": "Outcome pending",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "positions",
+                    "{{positionId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stopLoss\": \"1.08000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "2"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"position.modify\",\n  \"status\": \"unknown\",\n  \"outcome\": \"commit_unknown\",\n  \"retcode\": null,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Outcome pending\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        },
+        {
+          "name": "Close position",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"confirmedWriteAccountId\", \"replace-me\");",
+                  "const account = String(pm.variables.get(\"tradingAccountId\") || \"\").trim();",
+                  "if (!account || account.toLowerCase() === \"demo\" || account.toLowerCase() === \"replace-me\" || pm.variables.get(\"confirmTradingWrite\") !== account) {",
+                  "    console.warn(\"Request skipped. Follow the confirmation steps in its description.\");",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error(\"Write confirmation required.\");",
+                  "}",
+                  "pm.variables.set(\"confirmedWriteAccountId\", account);",
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: pm.variables.replaceIn(\"{{$guid}}\") });",
+                  "pm.variables.set(\"generatedClientOrderId\", \"ex-\" + pm.variables.replaceIn(\"{{$guid}}\").replaceAll(\"-\", \"\").slice(0, 20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{confirmedWriteAccountId}}",
+                "execution",
+                "positions",
+                "{{positionId}}",
+                "close"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientOrderId\": \"{{generatedClientOrderId}}\",\n  \"volume\": \"0.01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}/close",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "positions",
+                    "{{positionId}}",
+                    "close"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clientOrderId\": \"{{generatedClientOrderId}}\",\n  \"volume\": \"0.01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"position.close\",\n  \"status\": \"filled\",\n  \"outcome\": \"accepted\",\n  \"retcode\": 10009,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Done\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            },
+            {
+              "name": "Outcome pending",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}/close",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{confirmedWriteAccountId}}",
+                    "execution",
+                    "positions",
+                    "{{positionId}}",
+                    "close"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clientOrderId\": \"{{generatedClientOrderId}}\",\n  \"volume\": \"0.01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "2"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"position.close\",\n  \"status\": \"unknown\",\n  \"outcome\": \"commit_unknown\",\n  \"retcode\": null,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Outcome pending\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check order command",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{tradingAccountId}}/execution/commands/{{commandId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{tradingAccountId}}",
+                "execution",
+                "commands",
+                "{{commandId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{tradingAccountId}}/execution/commands/{{commandId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{tradingAccountId}}",
+                    "execution",
+                    "commands",
+                    "{{commandId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.submit\",\n  \"status\": \"filled\",\n  \"outcome\": \"accepted\",\n  \"retcode\": 10009,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Done\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": true,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            },
+            {
+              "name": "Outcome pending",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Requires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{tradingAccountId}}/execution/commands/{{commandId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{tradingAccountId}}",
+                    "execution",
+                    "commands",
+                    "{{commandId}}"
+                  ]
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "2"
+                }
+              ],
+              "body": "{\n  \"commandId\": \"314afb31-b5ce-4778-9d81-93d445c85d98\",\n  \"operation\": \"order.submit\",\n  \"status\": \"unknown\",\n  \"outcome\": \"commit_unknown\",\n  \"retcode\": null,\n  \"retcodeExternal\": null,\n  \"retcodeDescription\": \"Outcome pending\",\n  \"orderId\": \"10011\",\n  \"clientOrderId\": \"example-order-0001\",\n  \"volume\": \"0.01\",\n  \"price\": \"1.08655\",\n  \"recovered\": false,\n  \"errorCode\": null,\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 42\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
