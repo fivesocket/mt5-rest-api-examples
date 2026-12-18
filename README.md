@@ -60,7 +60,7 @@ The order example can place a real trade if you give it a live account. Use a br
 
 ## Postman
 
-Import both JSON files from `postman/`. Select **FiveSocket demo**, set `apiKey` in your local environment, then send **Get balance** in **Start here: read the demo account**. The saved responses use fictional data. Follow the individual request descriptions to unlock writes and send them one at a time.
+Fork the collection from the public [FiveSocket workspace on Postman](https://www.postman.com/fivesocket-216090/fivesocket-mt5-rest-api/overview), or import both JSON files from `postman/`. Select **FiveSocket demo**, set `apiKey` in your local environment, then send **Get balance** in **Start here: read the demo account**. The saved responses use fictional data. Follow the individual request descriptions to unlock writes and send them one at a time.
 
 Regenerate from a FiveSocket gateway OpenAPI document with `bun run postman/generate.ts /path/to/openapi.json`. Append `--check` to verify the committed JSON. Run the fake-server tests with `python3 -m unittest discover -s tests -v` and the Postman guard tests with `bun test tests/postman.test.ts`.
 
