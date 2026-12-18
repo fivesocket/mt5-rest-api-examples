@@ -1,6 +1,6 @@
 # MT5 REST API examples
 
-Call the hosted FiveSocket REST API from Python, Node.js, cURL, or Postman. FiveSocket is not affiliated with MetaQuotes.
+Call the hosted [FiveSocket MT5 REST API](https://fivesocket.com/mt5-rest-api) from Python, Node.js, cURL, or Postman. FiveSocket is not affiliated with MetaQuotes.
 
 ## Get a key and read the demo balance
 
@@ -37,4 +37,4 @@ Import both JSON files from `postman/`. Select **FiveSocket demo**, set `apiKey`
 
 Regenerate from a FiveSocket gateway OpenAPI document with `bun run postman/generate.ts /path/to/openapi.json`. Append `--check` to verify the committed JSON. Run the fake-server tests with `python3 -m unittest discover -s tests -v` and the Postman guard tests with `bun test tests/postman.test.ts`.
 
-[FiveSocket API quickstart](https://docs.fivesocket.com/quickstart)
+[MT5 REST API overview](https://fivesocket.com/mt5-rest-api) · [API quickstart](https://docs.fivesocket.com/quickstart) · [Python package](https://pypi.org/project/fivesocket/)
