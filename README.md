@@ -1,6 +1,33 @@
 # MT5 REST API examples
 
-Call the hosted [FiveSocket MT5 REST API](https://fivesocket.com/mt5-rest-api) from Python, Node.js, cURL, or Postman. FiveSocket is not affiliated with MetaQuotes.
+Read and trade a MetaTrader 5 account over plain HTTPS, from any language and any operating system. These are runnable examples for the hosted [FiveSocket MT5 REST API](https://fivesocket.com/mt5-rest-api) in Python, Node.js, cURL and Postman. There is no Windows machine, VPS or terminal to run, and the built-in demo needs no MT5 login or card.
+
+```bash
+curl -H "Authorization: Bearer $FIVESOCKET_KEY" \
+  https://api.fivesocket.com/v1/accounts/demo/balance
+```
+
+FiveSocket is not affiliated with MetaQuotes.
+
+## Endpoints
+
+All paths are under `https://api.fivesocket.com/v1`. Use `demo` as the account ID for the built-in demo.
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /accounts/{id}/balance` | Balance, equity, margin and currency. |
+| `GET /accounts/{id}/positions` | Open positions with volume, price, stops and floating result. |
+| `GET /accounts/{id}/candles?symbol=EURUSD&timeframe=H1&count=100` | Completed bars from your broker: M1, M5, M15, H1, H4 or D1. |
+| `GET /accounts/{id}/trades`, `/deals`, `/orders` | Closed trades, raw deals and historical orders. |
+| `GET /accounts/{id}/history/export` | Full deal or order history, one page at a time. |
+| `GET /accounts/{id}/symbols?symbols=EURUSD` | Contract size, minimum lot and lot step. |
+| `POST /accounts/{id}/backtests` | A rule replayed over your broker's candles. |
+| `POST /accounts/{id}/execution/orders` | Submit an order. Off until you enable execution and issue a key with `trading:execute`. |
+| `PATCH` and `DELETE /accounts/{id}/execution/orders/{orderId}` | Modify or cancel a pending order. |
+| `POST /accounts/{id}/execution/positions/{positionId}/close` | Close a position. |
+| `POST /accounts` | Link an MT5 account by login, password and server name. |
+
+The full reference is in the [API docs](https://docs.fivesocket.com/quickstart). If your Python script already uses the `MetaTrader5` package, the [`fivesocket` package](https://github.com/fivesocket/fivesocket-python) keeps the same function names on Linux and macOS.
 
 ## Get a key and read the demo balance
 
