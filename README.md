@@ -20,7 +20,7 @@ All paths are under `https://api.fivesocket.com/v1`. Use `demo` as the account I
 | `GET /accounts/{id}/candles?symbol=EURUSD&timeframe=H1&count=100` | Completed bars from your broker: M1, M5, M15, H1, H4 or D1. |
 | `GET /accounts/{id}/trades`, `/deals`, `/orders` | Closed trades, raw deals and historical orders. |
 | `GET /accounts/{id}/history/export` | Full deal or order history, one page at a time. |
-| `GET /accounts/{id}/symbols?symbols=EURUSD` | Contract size, minimum lot and lot step. |
+| `GET /accounts/{id}/symbols?symbols=EURUSD` | Contract size, tick size and tick value. |
 | `POST /accounts/{id}/backtests` | A rule replayed over your broker's candles. |
 | `POST /accounts/{id}/execution/orders` | Submit an order. Off until you enable execution and issue a key with `trading:execute`. |
 | `PATCH` and `DELETE /accounts/{id}/execution/orders/{orderId}` | Modify or cancel a pending order. |
@@ -32,7 +32,7 @@ The full reference is in the [API docs](https://docs.fivesocket.com/quickstart).
 ## Get a key and read the demo balance
 
 1. Open the [built-in demo](https://app.fivesocket.com/demo?flow=signUp) and sign up. It has sample data and needs no MT5 login or card.
-2. Select **Issue read-only key** and copy the key. It is shown once.
+2. With the demo on, workspace owners and admins can select **Issue read-only key**, then **Issue key**. Copy it now. If the button is missing, use an existing key with `data:read` or ask your workspace admin for read access.
 3. With Python 3.10+ installed, run these lines from the repo root:
 
 ```bash
@@ -59,6 +59,8 @@ Use `python3 python/example.py`, `node node/example.ts` (Node.js 22.18+), or `ba
 The order example can place a real trade if you give it a live account. Use a broker demo account. FiveSocket's built-in `demo` is read-only. The example sends the order once with a fresh idempotency key and checks unknown outcomes by command ID. To resume, run `order-status ACCOUNT COMMAND_ID`. If no command ID came back, check **Accounts → Trade commands** for the printed client order ID before taking further action.
 
 ## Postman
+
+For the built-in demo, [import three read-only requests](https://fivesocket.com/mt5-rest-api#try-the-mt5-api-in-postman) to check a balance, a gold contract and ten completed hourly bars.
 
 Fork the collection from the public [FiveSocket workspace on Postman](https://www.postman.com/fivesocket-216090/fivesocket-mt5-rest-api/overview), or import both JSON files from `postman/`. Select **FiveSocket demo**, set `apiKey` in your local environment, then send **Get balance** in **Start here: read the demo account**. The saved responses use fictional data. Follow the individual request descriptions to unlock writes and send them one at a time.
 
