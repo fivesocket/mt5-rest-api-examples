@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "MT5 REST API examples",
-    "description": "FiveSocket examples for MetaTrader 5. All saved responses are fictional. FiveSocket is not affiliated with MetaQuotes.",
+    "description": "# FiveSocket MT5 REST API\n\nA hosted REST API for MetaTrader 5 (MT5). Read balance, positions, live quotes, candles and history, check prop-firm rules, run backtests and place orders over HTTPS with a bearer key. Full guide: https://fivesocket.com/mt5-rest-api\n\n## Quick start\n\n1. Get a read-only key for the built-in demo account at https://app.fivesocket.com/demo. It needs no MT5 login and no card.\n\n2. Select the **FiveSocket demo** environment and set `apiKey`.\n\n3. Open **Start here: read the demo account** and send **Get balance**.\n\n## Authentication\n\nEvery request sends `Authorization: Bearer {{apiKey}}` to `https://api.fivesocket.com`. Keys carry scopes: `data:read` for account data, quotes, candles and history, `accounts:read` and `accounts:write` for linked accounts, `servers:verify` for server name checks, and `trading:execute` for orders.\n\n## Your own MT5 account\n\nLink an account with **Accounts > Link account** using the exact server name shown in your MT5 terminal, then set `accountId` to the returned ID. **Check server name** confirms a server name before you link.\n\n## Writes\n\nRequests that change accounts or send orders are skipped until you follow the confirmation steps in their description. Each write sends an `Idempotency-Key`, so a repeated request returns the first result.\n\n## Errors\n\nErrors return JSON with `error.code`, `error.message` and `error.requestId`. Honor `Retry-After` on 429 and 503. Error reference: https://docs.fivesocket.com/errors-and-limits\n\n## More\n\n- Guide and endpoint list: https://fivesocket.com/mt5-rest-api\n\n- Documentation: https://docs.fivesocket.com\n\n- OpenAPI document: https://api.fivesocket.com/v1/openapi.json\n\n- Code examples (curl, Python, Node.js): https://github.com/fivesocket/mt5-rest-api-examples\n\nAll saved responses are fictional. FiveSocket is not affiliated with MetaQuotes.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -83,6 +83,7 @@
   "item": [
     {
       "name": "Start here: read the demo account",
+      "description": "Three read-only requests against the built-in demo account. Send these first to confirm your key works.",
       "item": [
         {
           "name": "Get balance",
@@ -94,7 +95,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "Read the balance, equity and margin of a linked account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/balance",
               "host": [
@@ -119,7 +120,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "Read the balance, equity and margin of a linked account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/balance",
                   "host": [
@@ -155,7 +156,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "List the open positions on a linked account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/positions",
               "host": [
@@ -180,7 +181,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "List the open positions on a linked account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/positions",
                   "host": [
@@ -216,7 +217,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "Read balance, open positions and recent trades in one call.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/snapshot",
               "host": [
@@ -241,7 +242,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "Read balance, open positions and recent trades in one call.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/snapshot",
                   "host": [
@@ -271,6 +272,7 @@
     },
     {
       "name": "Accounts",
+      "description": "List, link and disable MT5 accounts, and check a broker server name before linking.",
       "item": [
         {
           "name": "List accounts",
@@ -282,7 +284,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires accounts:read.",
+            "description": "List linked MT5 accounts and any available demo account.\n\nRequires accounts:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts",
               "host": [
@@ -305,7 +307,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires accounts:read.",
+                "description": "List linked MT5 accounts and any available demo account.\n\nRequires accounts:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts",
                   "host": [
@@ -365,7 +367,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires accounts:write. Warning: This changes which accounts are linked. Set mt5Login and mt5Password locally, set confirmAccountWrite to LINK, and send this request by itself. Clear these variables after sending.",
+            "description": "Link an MT5 account with its login, password and server.\n\nRequires accounts:write. Warning: This changes which accounts are linked. Set mt5Login and mt5Password locally, set confirmAccountWrite to LINK, and send this request by itself. Clear these variables after sending.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts",
               "host": [
@@ -401,7 +403,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires accounts:write. Warning: This changes which accounts are linked. Set mt5Login and mt5Password locally, set confirmAccountWrite to LINK, and send this request by itself. Clear these variables after sending.",
+                "description": "Link an MT5 account with its login, password and server.\n\nRequires accounts:write. Warning: This changes which accounts are linked. Set mt5Login and mt5Password locally, set confirmAccountWrite to LINK, and send this request by itself. Clear these variables after sending.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts",
                   "host": [
@@ -464,7 +466,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires accounts:write. Warning: This changes which accounts are linked. Replace linkedAccountId with the linked account ID and set confirmAccountWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending.",
+            "description": "Disable a linked MT5 account and close its session.\n\nRequires accounts:write. Warning: This changes which accounts are linked. Replace linkedAccountId with the linked account ID and set confirmAccountWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}",
               "host": [
@@ -488,7 +490,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires accounts:write. Warning: This changes which accounts are linked. Replace linkedAccountId with the linked account ID and set confirmAccountWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending.",
+                "description": "Disable a linked MT5 account and close its session.\n\nRequires accounts:write. Warning: This changes which accounts are linked. Replace linkedAccountId with the linked account ID and set confirmAccountWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}",
                   "host": [
@@ -522,7 +524,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires servers:verify.",
+            "description": "Start a check that a broker MT5 server name can be found.\n\nRequires servers:verify.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/server-verifications",
               "host": [
@@ -558,7 +560,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires servers:verify.",
+                "description": "Start a check that a broker MT5 server name can be found.\n\nRequires servers:verify.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/server-verifications",
                   "host": [
@@ -601,7 +603,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires servers:verify. Set requestId to the ID returned by the server check.",
+            "description": "Read the result of a broker server check.\n\nRequires servers:verify. Set requestId to the ID returned by the server check.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/server-verifications/{{requestId}}",
               "host": [
@@ -625,7 +627,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires servers:verify. Set requestId to the ID returned by the server check.",
+                "description": "Read the result of a broker server check.\n\nRequires servers:verify. Set requestId to the ID returned by the server check.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/server-verifications/{{requestId}}",
                   "host": [
@@ -654,7 +656,81 @@
     },
     {
       "name": "Market data",
+      "description": "Live quotes, candles, symbol specifications and economic news windows.",
       "item": [
+        {
+          "name": "Get quotes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Read live quotes for selected symbols.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
+            "url": {
+              "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/quotes?symbols={{symbols}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "{{accountId}}",
+                "quotes"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "{{symbols}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Read live quotes for selected symbols.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
+                "url": {
+                  "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/quotes?symbols={{symbols}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts",
+                    "{{accountId}}",
+                    "quotes"
+                  ],
+                  "query": [
+                    {
+                      "key": "symbols",
+                      "value": "{{symbols}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"demo\",\n  \"login\": \"****0000\",\n  \"server\": \"FiveSocket-Demo\",\n  \"observedAt\": \"2026-12-16T00:00:00Z\",\n  \"latencyMs\": 12,\n  \"data\": [\n    {\n      \"symbol\": \"EURUSD\",\n      \"bid\": \"1.08653\",\n      \"ask\": \"1.08656\",\n      \"spreadPoints\": 3,\n      \"tickObservedAt\": \"2026-12-16T00:00:00Z\",\n      \"digits\": 5,\n      \"point\": \"0.00001\",\n      \"contractSize\": \"100000\",\n      \"tickSize\": \"0.00001\",\n      \"tickValue\": \"1.00\",\n      \"volumeMin\": \"0.01\",\n      \"volumeMax\": \"500\",\n      \"volumeStep\": \"0.01\",\n      \"tradeMode\": 4,\n      \"fillingMode\": 1,\n      \"orderMode\": 127,\n      \"stopsLevel\": 0,\n      \"freezeLevel\": 0\n    }\n  ],\n  \"missing\": []\n}"
+            }
+          ]
+        },
         {
           "name": "Get candles",
           "request": {
@@ -665,7 +741,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "Read OHLC candles for one symbol and timeframe.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/candles?symbol={{symbol}}&timeframe={{timeframe}}&count=1",
               "host": [
@@ -719,7 +795,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "Read OHLC candles for one symbol and timeframe.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/candles?symbol={{symbol}}&timeframe={{timeframe}}&count=1",
                   "host": [
@@ -784,7 +860,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "List the symbols available on the account with their specifications.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/symbols?symbols={{symbols}}",
               "host": [
@@ -815,7 +891,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "List the symbols available on the account with their specifications.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/symbols?symbols={{symbols}}",
                   "host": [
@@ -857,7 +933,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "Read scheduled high-impact news windows when a news source is configured.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/market/news-windows",
               "host": [
@@ -898,7 +974,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "Read scheduled high-impact news windows when a news source is configured.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/market/news-windows",
                   "host": [
@@ -944,6 +1020,7 @@
     },
     {
       "name": "History",
+      "description": "Closed trades, deals and historical orders, with a paged export for large histories.",
       "item": [
         {
           "name": "List closed trades",
@@ -955,7 +1032,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "List closed trades for a linked account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/trades?limit=25",
               "host": [
@@ -1006,7 +1083,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "List closed trades for a linked account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/trades?limit=25",
                   "host": [
@@ -1068,7 +1145,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "List historical deals for a time range.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/deals?limit=25",
               "host": [
@@ -1119,7 +1196,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "List historical deals for a time range.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/deals?limit=25",
                   "host": [
@@ -1181,7 +1258,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "List historical orders for a time range.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/orders?limit=25",
               "host": [
@@ -1232,7 +1309,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "List historical orders for a time range.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/orders?limit=25",
                   "host": [
@@ -1294,7 +1371,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read. Enable cursor and use nextCursor from the last page to continue. Keep the same dataset.",
+            "description": "Export the full deal or order history page by page.\n\nRequires data:read. Enable cursor and use nextCursor from the last page to continue. Keep the same dataset.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/history/export?dataset=deals&limit=25",
               "host": [
@@ -1340,7 +1417,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read. Enable cursor and use nextCursor from the last page to continue. Keep the same dataset.",
+                "description": "Export the full deal or order history page by page.\n\nRequires data:read. Enable cursor and use nextCursor from the last page to continue. Keep the same dataset.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/history/export?dataset=deals&limit=25",
                   "host": [
@@ -1391,6 +1468,7 @@
     },
     {
       "name": "Analytics",
+      "description": "Calculated from account history: prop-firm rule status, backtests, paired trades, performance and execution audits.",
       "item": [
         {
           "name": "Get prop rule status",
@@ -1402,7 +1480,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "Read progress against prop firm challenge rules.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/prop-status",
               "host": [
@@ -1427,7 +1505,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "Read progress against prop firm challenge rules.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/prop-status",
                   "host": [
@@ -1481,7 +1559,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "Run a rule backtest on the account's own broker candles; no order is placed.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/backtests",
               "host": [
@@ -1519,7 +1597,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "Run a rule backtest on the account's own broker candles; no order is placed.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/backtests",
                   "host": [
@@ -1578,7 +1656,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "List closed trades with entry and exit deals matched.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/paired-trades?to={{to}}&limit=25",
               "host": [
@@ -1628,7 +1706,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "List closed trades with entry and exit deals matched.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/paired-trades?to={{to}}&limit=25",
                   "host": [
@@ -1703,7 +1781,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read.",
+            "description": "Read win rate, profit and drawdown figures for the account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/performance-summary?to={{to}}",
               "host": [
@@ -1744,7 +1822,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read.",
+                "description": "Read win rate, profit and drawdown figures for the account.\n\nRequires data:read.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/performance-summary?to={{to}}",
                   "host": [
@@ -1810,7 +1888,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires data:read. Set exitDealId from Get paired trades.",
+            "description": "Audit one closed trade by its exit deal ID.\n\nRequires data:read. Set exitDealId from Get paired trades.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution-audit?to={{to}}&exitDealId={{exitDealId}}",
               "host": [
@@ -1855,7 +1933,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires data:read. Set exitDealId from Get paired trades.",
+                "description": "Audit one closed trade by its exit deal ID.\n\nRequires data:read. Set exitDealId from Get paired trades.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution-audit?to={{to}}&exitDealId={{exitDealId}}",
                   "host": [
@@ -1905,6 +1983,7 @@
     },
     {
       "name": "Trading",
+      "description": "Enable execution per account and symbol, then submit, modify, cancel and track orders. Use a broker demo account while testing.",
       "item": [
         {
           "name": "Get execution configuration",
@@ -1916,7 +1995,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute.",
+            "description": "Read the trading settings of a linked account. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution",
               "host": [
@@ -1941,7 +2020,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute.",
+                "description": "Read the trading settings of a linked account. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution",
                   "host": [
@@ -2001,7 +2080,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "description": "Turn on order execution for a linked account.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
               "host": [
@@ -2039,7 +2118,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Turn on order execution for a linked account.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
                   "host": [
@@ -2104,7 +2183,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "description": "Turn off order execution for a linked account.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
               "host": [
@@ -2129,7 +2208,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Turn off order execution for a linked account.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution",
                   "host": [
@@ -2160,7 +2239,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute.",
+            "description": "Read live MT5 trading permissions and account constraints. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/capabilities",
               "host": [
@@ -2186,7 +2265,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute.",
+                "description": "Read live MT5 trading permissions and account constraints. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/capabilities",
                   "host": [
@@ -2223,7 +2302,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute.",
+            "description": "List the pending orders on a linked account. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders",
               "host": [
@@ -2249,7 +2328,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute.",
+                "description": "List the pending orders on a linked account. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders",
                   "host": [
@@ -2310,7 +2389,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "description": "Place a market or pending order on a linked account.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders",
               "host": [
@@ -2349,7 +2428,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Place a market or pending order on a linked account.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders",
                   "host": [
@@ -2397,7 +2476,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Place a market or pending order on a linked account.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders",
                   "host": [
@@ -2447,7 +2526,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute.",
+            "description": "Read a working or historical order and its deals by order ID. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders/{{orderId}}",
               "host": [
@@ -2474,7 +2553,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute.",
+                "description": "Read a working or historical order and its deals by order ID. Requires data:read or trading:execute. Available with investor credentials and in the built-in demo. An enabled execution policy is optional.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/orders/{{orderId}}",
                   "host": [
@@ -2536,7 +2615,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "description": "Change the price, stops or expiry of a pending order.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
               "host": [
@@ -2576,7 +2655,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Change the price, stops or expiry of a pending order.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
                   "host": [
@@ -2625,7 +2704,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Change the price, stops or expiry of a pending order.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
                   "host": [
@@ -2696,7 +2775,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "description": "Cancel a pending order.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
               "host": [
@@ -2723,7 +2802,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Cancel a pending order.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
                   "host": [
@@ -2759,7 +2838,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Cancel a pending order.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/orders/{{orderId}}",
                   "host": [
@@ -2801,7 +2880,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute.",
+            "description": "Read live quotes and trading rules for selected symbols. Requires trading:execute. For read-only prices and trading rules use GET /v1/accounts/{accountId}/quotes with data:read.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/symbols",
               "host": [
@@ -2834,7 +2913,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute.",
+                "description": "Read live quotes and trading rules for selected symbols. Requires trading:execute. For read-only prices and trading rules use GET /v1/accounts/{accountId}/quotes with data:read.\n\nRequires trading:execute.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{accountId}}/execution/symbols",
                   "host": [
@@ -2902,7 +2981,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "description": "Change the stop loss or take profit of an open position.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}",
               "host": [
@@ -2942,7 +3021,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Change the stop loss or take profit of an open position.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}",
                   "host": [
@@ -2991,7 +3070,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Change the stop loss or take profit of an open position.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}",
                   "host": [
@@ -3066,7 +3145,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+            "description": "Close an open position fully or partly.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}/close",
               "host": [
@@ -3107,7 +3186,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Close an open position fully or partly.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}/close",
                   "host": [
@@ -3157,7 +3236,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.",
+                "description": "Close an open position fully or partly.\n\nRequires trading:execute. Warning: This can affect real trades. Use a broker demo account. Replace tradingAccountId with the linked account ID and set confirmTradingWrite to the same ID. Review the request and send it by itself. Clear the confirmation after sending. If the outcome is unknown, use Check order command with the returned command ID. Check Trade commands if no ID is available.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{confirmedWriteAccountId}}/execution/positions/{{positionId}}/close",
                   "host": [
@@ -3209,7 +3288,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Requires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.",
+            "description": "Read the status and result of a submitted trading command.\n\nRequires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.\n\nReference: https://fivesocket.com/mt5-rest-api",
             "url": {
               "raw": "{{baseUrl}}/v1/accounts/{{tradingAccountId}}/execution/commands/{{commandId}}",
               "host": [
@@ -3236,7 +3315,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.",
+                "description": "Read the status and result of a submitted trading command.\n\nRequires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{tradingAccountId}}/execution/commands/{{commandId}}",
                   "host": [
@@ -3272,7 +3351,7 @@
                     "value": "application/json"
                   }
                 ],
-                "description": "Requires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.",
+                "description": "Read the status and result of a submitted trading command.\n\nRequires trading:execute. Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.\n\nReference: https://fivesocket.com/mt5-rest-api",
                 "url": {
                   "raw": "{{baseUrl}}/v1/accounts/{{tradingAccountId}}/execution/commands/{{commandId}}",
                   "host": [

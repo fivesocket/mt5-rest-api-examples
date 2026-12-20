@@ -14,7 +14,7 @@ const folderNames = ["Start here: read the demo account", "Accounts", "Market da
 const titles = [
     ["Get balance", "Get positions", "Get account snapshot"],
     ["List accounts", "Link account", "Disable account", "Check server name", "Read server check result"],
-    ["Get candles", "Get symbols", "Get economic news windows"],
+    ["Get quotes", "Get candles", "Get symbols", "Get economic news windows"],
     ["List closed trades", "List deals", "List historical orders", "Export history page"],
     ["Get prop rule status", "Run a backtest", "Get paired trades", "Get performance summary", "Audit a closed trade"],
     ["Get execution configuration", "Enable execution", "Disable execution", "Get execution capabilities", "List working orders",
@@ -33,6 +33,7 @@ const accountRoutes: Record<string, string> = {
     "GET balance": "Get balance",
     "GET positions": "Get positions",
     "GET snapshot": "Get account snapshot",
+    "GET quotes": "Get quotes",
     "GET candles": "Get candles",
     "GET symbols": "Get symbols",
     "GET trades": "List closed trades",
@@ -165,7 +166,7 @@ function makeItem(name: string, path: string, method: string, operation: any, fo
         "Check order command": " Set tradingAccountId and commandId from the order attempt. Honor Retry-After before checking again.",
     }
     const request = {
-        method, header, description: `Requires ${role}.${hint}${orderHint}${guidance[name] ?? ""}`,
+        method, header, description: `${[operation.summary, operation.description].filter(Boolean).map((text: string) => text.endsWith(".") ? text : text + ".").join(" ")}\n\nRequires ${role}.${hint}${orderHint}${guidance[name] ?? ""}\n\nReference: https://fivesocket.com/mt5-rest-api`,
         url: {
             raw: `{{baseUrl}}/${segments.join("/")}${activeQuery ? "?" + activeQuery : ""}`,
             host: ["{{baseUrl}}"], path: segments, ...(query.length && { query }),
@@ -190,6 +191,7 @@ function makeItem(name: string, path: string, method: string, operation: any, fo
     return { name, ...((check || hasDates) && { event: [check ? check.event : relativeDates()] }), request, response }
 }
 
+const unlisted = new Set(["POST /accounts/{accountId}/candles"])
 const items = new Map()
 const methods = new Set(["get", "post", "put", "patch", "delete", "head", "options", "trace"])
 for (const [path, operations] of Object.entries<any>(spec.paths)) {
@@ -201,10 +203,41 @@ for (const [path, operations] of Object.entries<any>(spec.paths)) {
         const route = path.slice(3)
         const name = routes[`${method} ${route}`] ?? accountRoutes[`${method} ${route.replace(/^\/accounts\/\{accountId\}\//, "")}`]
         const folder = titles.findIndex(group => group.includes(name))
+        if (unlisted.has(`${method} ${route}`)) continue
         if (folder === -1) throw new Error(`Review unclassified route ${method} ${path}.`)
         items.set(name, makeItem(name, path, method, operation, folder))
     }
 }
+const collectionDescription = [
+    "# FiveSocket MT5 REST API",
+    "A hosted REST API for MetaTrader 5 (MT5). Read balance, positions, live quotes, candles and history, check prop-firm rules, run backtests and place orders over HTTPS with a bearer key. Full guide: https://fivesocket.com/mt5-rest-api",
+    "## Quick start",
+    "1. Get a read-only key for the built-in demo account at https://app.fivesocket.com/demo. It needs no MT5 login and no card.",
+    "2. Select the **FiveSocket demo** environment and set `apiKey`.",
+    "3. Open **Start here: read the demo account** and send **Get balance**.",
+    "## Authentication",
+    "Every request sends `Authorization: Bearer {{apiKey}}` to `" + baseUrl + "`. Keys carry scopes: `data:read` for account data, quotes, candles and history, `accounts:read` and `accounts:write` for linked accounts, `servers:verify` for server name checks, and `trading:execute` for orders.",
+    "## Your own MT5 account",
+    "Link an account with **Accounts > Link account** using the exact server name shown in your MT5 terminal, then set `accountId` to the returned ID. **Check server name** confirms a server name before you link.",
+    "## Writes",
+    "Requests that change accounts or send orders are skipped until you follow the confirmation steps in their description. Each write sends an `Idempotency-Key`, so a repeated request returns the first result.",
+    "## Errors",
+    "Errors return JSON with `error.code`, `error.message` and `error.requestId`. Honor `Retry-After` on 429 and 503. Error reference: https://docs.fivesocket.com/errors-and-limits",
+    "## More",
+    "- Guide and endpoint list: https://fivesocket.com/mt5-rest-api",
+    "- Documentation: https://docs.fivesocket.com",
+    "- OpenAPI document: " + baseUrl + "/v1/openapi.json",
+    "- Code examples (curl, Python, Node.js): https://github.com/fivesocket/mt5-rest-api-examples",
+    "All saved responses are fictional. FiveSocket is not affiliated with MetaQuotes.",
+].join("\n\n")
+const folderDescriptions = [
+    "Three read-only requests against the built-in demo account. Send these first to confirm your key works.",
+    "List, link and disable MT5 accounts, and check a broker server name before linking.",
+    "Live quotes, candles, symbol specifications and economic news windows.",
+    "Closed trades, deals and historical orders, with a paged export for large histories.",
+    "Calculated from account history: prop-firm rule status, backtests, paired trades, performance and execution audits.",
+    "Enable execution per account and symbol, then submit, modify, cancel and track orders. Use a broker demo account while testing.",
+]
 function output(name: string, value: unknown) {
     const file = here(name)
     const contents = json(value) + "\n"
@@ -215,14 +248,14 @@ function output(name: string, value: unknown) {
 output("fivesocket.postman_collection.json", {
     info: {
         name: "MT5 REST API examples",
-        description: "FiveSocket examples for MetaTrader 5. All saved responses are fictional. FiveSocket is not affiliated with MetaQuotes.",
+        description: collectionDescription,
         schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     },
     auth: { type: "bearer", bearer: [{ key: "token", value: "{{apiKey}}", type: "string" }] },
     variable: Object.entries({ baseUrl, accountId: demo, confirmedWriteAccountId: "replace-me", ...variables, mt5Login: undefined, mt5Password: undefined })
         .filter(([, value]) => value !== undefined).map(([key, value]) => ({ key, value })),
     item: folderNames.map((name, index) => ({
-        name, item: titles[index].map(title => {
+        name, description: folderDescriptions[index], item: titles[index].map(title => {
             if (!items.has(title)) throw new Error(`Missing operation for ${title}.`)
             return items.get(title)
         }),

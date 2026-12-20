@@ -17,6 +17,7 @@ All paths are under `https://api.fivesocket.com/v1`. Use `demo` as the account I
 | --- | --- |
 | `GET /accounts/{id}/balance` | Balance, equity, margin and currency. |
 | `GET /accounts/{id}/positions` | Open positions with volume, price, stops and floating result. |
+| `GET /accounts/{id}/quotes?symbols=EURUSD,XAUUSD` | Live bid, ask, spread and symbol trading rules, with a read-only key. |
 | `GET /accounts/{id}/candles?symbol=EURUSD&timeframe=H1&count=100` | Completed bars from your broker: M1, M5, M15, H1, H4 or D1. |
 | `GET /accounts/{id}/trades`, `/deals`, `/orders` | Closed trades, raw deals and historical orders. |
 | `GET /accounts/{id}/history/export` | Full deal or order history, one page at a time. |

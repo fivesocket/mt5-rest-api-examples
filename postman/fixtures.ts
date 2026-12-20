@@ -73,6 +73,7 @@ export const responses: Record<string, unknown> = {
     },
     ServerVerification: verification,
     SymbolsObservation: { ...account, data: [instrument], missing: [] },
+    QuotesObservation: { ...account, data: [{ symbol: "EURUSD", bid: "1.08653", ask: "1.08656", spreadPoints: 3, tickObservedAt: at, digits: 5, point: "0.00001", contractSize: "100000", tickSize: "0.00001", tickValue: "1.00", volumeMin: "0.01", volumeMax: "500", volumeStep: "0.01", tradeMode: 4, fillingMode: 1, orderMode: 127, stopsLevel: 0, freezeLevel: 0 }], missing: [] },
     ExecutionSymbolsObservation: {
         ...account, serverClockOffsetSeconds: 7200, missing: [], data: [{
             ...instrument, volumeMin: "0.01", volumeMax: "100.00", volumeStep: "0.01", bid: "1.08655",
